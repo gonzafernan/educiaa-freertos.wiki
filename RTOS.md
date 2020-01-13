@@ -8,3 +8,17 @@ Dentro del repositorio del [firmware_v3](https://github.com/epernia/firmware_v3/
 En resumen, todo lo que sigue son mis apuntes teóricos y ejemplos o ejercicios con los que fui trabajando.
 
 Para más información sobre freeRTOS, el [link a la página principal](https://www.freertos.org/a00104.html#getting-started).
+
+## Diferencia entre *soft real-time* y *hard real-time*
+Al plantear una aplicación embebida con requisitos de tiempo real, es necesario definir si esos requisitos son *soft real-time* (tiempo real "blando") o *hard real-time* (tiempo real "duro").
+
+Un requerimiento de tiempo real blando es aquel que tiene un determinado deadline que de no cumplirse no provoca que el sistema falle. Caso contrario, un requerimiento de tiempo real duro es aquel que de no cumplirse su deadline el sistema fallará.
+
+La diferencia entre ambos tipos de requerimientos es difícil de marcar ya que de cierta manera es subjetiva. Los requerimientos de tiempo, el hecho de que un sistema falle o no y la magnitud de esa falla, son impuestos a criterio del desarrollador. 
+
+Por ejemplo en este proyecto, se analizan las siguientes dos tareas:
+
+- La primera consiste en refrescar un display con los datos actuales del robot.
+- La segunda es el cumplimiento de consignas del usuario moviendo los motores del robot a una determinada velocidad.
+
+Se puede decir como desarrollador, que el primera es un requisito mucho más blando que el segundo, ya que un par de milisegundos más o menos en la actualización del display no impactarán demasiado en el usuario, mientras que esa misma diferencia en el movimiento de un motor desecadenará en un mal desempeño del robot.
