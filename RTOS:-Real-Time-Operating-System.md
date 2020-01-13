@@ -1,4 +1,4 @@
-# RTOS: Real-Time Operating System
+# Introducción
 Dado que mi experiencia es Sistemas Operativos de Tiempo Real es nula, el objetivo de este proyecto es estudiarlos mientras lo aplico en el control de un brazo robótico básico. Por su amplia difusión, el kernel que he decidido utilizar es **freeRTOS** sobre la placa de desarrollo EDU-CIAA-NXP.
 
 Para su estudio, me guiaré con el libro "Masteringthe FreeRTOS™ Real Time Kernel: A Hands-On Tutorial Guide" de Richard Barry, en paralelo con el *FreeRTOS V10.0.0 Reference Manual* (Ambos se pueden encontrar en el siguiente [link](https://www.freertos.org/Documentation/RTOS_book.html)).
