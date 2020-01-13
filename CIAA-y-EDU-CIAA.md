@@ -10,7 +10,7 @@ Para más información sobre el proyecto CIAA, el [link a la página web del pro
 # Placa de desarrollo EDU-CIAA-NXP
 La EDU-CIAA-NXP es entonces, una versión de bajo cosro de la CIAA-NXP y es la utilizada para este proyecto. 
 
-![EDU-CIAA-NXP](https://github.com/FernandezGFG/CIAA-RTOS/tree/master/docs/edu_ciaa.jpg)
+![EDU-CIAA-NXP](https://github.com/FernandezGFG/CIAA-RTOS/blob/master/docs/edu_ciaa.jpg)
 
 Su microcontrolador es el LPC4337 (dual core ARM Cortex-M4F y Cortex-M0). La placa también cuenta con los siguientes módulos:
 
@@ -35,6 +35,6 @@ Su microcontrolador es el LPC4337 (dual core ARM Cortex-M4F y Cortex-M0). La pla
 
 A continuación se presenta un diagrama de bloques con los módulos que posee la placa:
 
-![módulos EDU-CIAA-NXP](https://github.com/FernandezGFG/CIAA-RTOS/tree/master/docs/modulos_edu_ciaa.jpg)
+![módulos EDU-CIAA-NXP](https://github.com/FernandezGFG/CIAA-RTOS/blob/master/docs/modulos_edu_ciaa.jpg)
 
 Para más información sobre la placa de desarrollo EDU-CIAA-NXP, el [link a la página web destinada a la placa](http://www.proyecto-ciaa.com.ar/devwiki/doku.php?id=desarrollo:edu-ciaa:edu-ciaa-nxp).
