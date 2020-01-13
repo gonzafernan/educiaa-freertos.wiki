@@ -5,7 +5,7 @@ Para su estudio, me guiaré con el libro "Masteringthe FreeRTOS™ Real Time Ker
 
 Dentro del repositorio del [firmware_v3](https://github.com/epernia/firmware_v3/tree/76f948e494eb5004842b295fef38c23326c8e2c3) del proyecto CIAA, se encuentran aplicados todos los ejemplos del libro. La idea de este proyecto no es realizar exactamente esos ejemplos, sino orientar cada concepto aprendido al objetivo final del control de un brazo robótico, con lo que se generarán nuevos "ejemplos" más específicos que serán mis distintas pruebas a lo largo del desarrollo del proyecto.
 
-En resumen, todo lo que sigue son mis apuntes teóricos y ejemplos o ejercicios con los que fui trabajando.
+En resumen, todo lo que sigue son mis apuntes teóricos y ejemplos o ejercicios con los que fui trabajando. Cabe aclarar, que dichos ejemplos serán específicos para la placa, utilizando la librería [sAPI](https://github.com/epernia/firmware_v3/tree/76f948e494eb5004842b295fef38c23326c8e2c3/libs/sapi) que provee el firmware.
 
 Para más información sobre freeRTOS, el [link a la página principal](https://www.freertos.org/a00104.html#getting-started).
 
