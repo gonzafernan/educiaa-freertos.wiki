@@ -22,3 +22,52 @@ Por ejemplo en este proyecto, se analizan las siguientes dos tareas:
 - La segunda es el cumplimiento de consignas del usuario moviendo los motores del robot a una determinada velocidad.
 
 Se puede decir como desarrollador, que el primera es un requisito mucho más blando que el segundo, ya que un par de milisegundos más o menos en la actualización del display no impactarán demasiado en el usuario, mientras que esa misma diferencia en el movimiento de un motor desecadenará en un mal desempeño del robot.
+
+# *Explicar guías de cómo escribir el código
+
+# Manejo de tareas
+*Falta explicación de que es una tarea
+
+## Función *Task*
+Las *tasks* o tareas, son simplemente funciones implementadas en lenguaje C. Su estructura es similar a la función *main* que suele implementarse en todos los sistemas embebidos, es decir, dentro existe un bucle de ejecución infinito como el que sigue:
+
+```c
+void ATaskFunction( void *pvParameters )
+{
+
+    int32_t lVariableExample = 0;
+    
+    for( ;; )
+    {
+        /* Bucle de ejecución de la tarea */
+    }
+
+    vTaskDelete( NULL ); // Eliminación de la tarea
+}
+```
+
+Se puede observar que no existe *return*, sino que es una fución *void*, y que además recibe un puntero *void* donde se puede recibir información. Puede observarse también que al final de la función la tarea se elimina a sí misma, sin embargo, la función no debería llegar a ese punto sino que explícitamente debería eliminarse desde algún punto en la aplicación.
+
+## Creación de Tareas
+Para crear tareas se requiere llamar la siguiente función *xTaskCreate*:
+
+```c
+BaseType_t xTaskCreate( TaskFunction_t pvTaskCode,
+                        const char * const pcName,
+                        uint16_t usStackDepth,
+                        void *pvParameters,
+                        UBaseType_t uxPriority,
+                        TaskHandle_t *pxCreatedTask );
+```
+
+Donde los parámetros que recibe son los siguientes:
+
+
+| Parámetro        | Descripción                                                     |
+| ---------------- |:---------------------------------------------------------------:|
+| pvTaskCode       | Puntero a la función donde se encuentra implementada la tarea.  |
+| pcName           | Un nombre descriptivo de la tarea (solo como ayuda en debugueo).|
+| usStackDepth     | Tamaño del stack a ser asignado para dicha tarea*.              |
+| pvParameters     | Parámetros que se le pasarán a la tarea al ser creada.          |
+| uxPriority       | Prioridad que se le asignará a la tarea. Desde 0, prioridad más baja, hasta *(configMAXPRIORITIES-1)*, prioridad más alta. |
+| pxCreatedTask    | *Explicar                                                       |
