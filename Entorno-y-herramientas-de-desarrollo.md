@@ -23,6 +23,12 @@ $ diff devs0.txt devs1.txt
 
 Es posible que aparezcan ambos archivos `/dev/ttyUSB0` y `/dev/ttyUSB1` (o otros nombres), intentar la comunicación con ambos. (¿?)
 
+4) Luego se pueden eliminar los archivos generados en el proceso mediante el comando:
+
+```bash
+$ rm devs0.txt devs1.txt 
+```
+
 ## Utilización de picocom
 Por ejemplo, (puede ser necesario permisos de administrador para establecer la comunicación) se debe ejecutar la siguiente línea:
 
