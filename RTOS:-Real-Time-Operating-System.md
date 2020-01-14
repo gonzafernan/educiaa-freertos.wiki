@@ -71,3 +71,6 @@ Donde los parámetros que recibe son los siguientes:
 | pvParameters     | Parámetros que se le pasarán a la tarea al ser creada.          |
 | uxPriority       | Prioridad que se le asignará a la tarea. Desde 0, prioridad más baja, hasta *(configMAXPRIORITIES-1)*, prioridad más alta. |
 | pxCreatedTask    | *Explicar                                                       |
+
+### Ejemplo
+Para implementar la creación de tareas, se realizó el [ejemplo 1 "Creating Tasks"](https://github.com/FernandezGFG/CIAA-RTOS/tree/master/examples/task_management/01_create_task).
