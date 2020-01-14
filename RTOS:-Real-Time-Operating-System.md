@@ -28,7 +28,7 @@ Se puede decir como desarrollador, que el primera es un requisito mucho más bla
 # Manejo de tareas
 *Falta explicación de que es una tarea
 
-## Función *Task*
+## Las tareas como funciones en C
 Las *tasks* o tareas, son simplemente funciones implementadas en lenguaje C. Su estructura es similar a la función *main* que suele implementarse en todos los sistemas embebidos, es decir, dentro existe un bucle de ejecución infinito como el que sigue:
 
 ```c
