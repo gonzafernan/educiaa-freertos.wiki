@@ -48,7 +48,7 @@ void ATaskFunction( void *pvParameters )
 
 Se puede observar que no existe *return*, sino que es una fución *void*, y que además recibe un puntero *void* donde se puede recibir información. Puede observarse también que al final de la función la tarea se elimina a sí misma, sin embargo, la función no debería llegar a ese punto sino que explícitamente debería eliminarse desde algún punto en la aplicación.
 
-## Creación de Tareas
+## Creación de tareas
 Para crear tareas se requiere llamar la siguiente función *xTaskCreate*:
 
 ```c
