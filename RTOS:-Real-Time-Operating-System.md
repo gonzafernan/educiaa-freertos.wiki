@@ -93,6 +93,9 @@ En los dos ejemplos anteriores puede observarse que ambas tareas tienen la misma
 Como desarrollador entonces, al trabajar con RTOS la unidad de tiempo será el periodo de tick. Entonces, todos los intervalos de tiempo deben pasarse a ticks para que sean fijos y determinados. A la hora de programar es recomendable expresar los intervalos de tiempo en milisegundos, y pasarlos a ticks por medio de la función *pdMS_TO_TICKS()*, de esta forma puede cambiarse la frecuencia de ticks sin necesidad de cambiar el código.
 
 ### Ejemplo 3
+En el [ejemplo 3 "Task Priorities"](https://github.com/FernandezGFG/CIAA-RTOS/tree/master/examples/task_management/03_task_priorities), el código es igual al ejemplo 2, la unica diferencia es que las tareas tienen distinta prioridad. 
+
+Como la tarea de mayor prioridad nunca pasa a un estado donde no este disponible para pasar a estado *Running*, la tarea de menor prioridad nunca se ejecuta.
 
 # Archivo de configuración *FreeRTOSConfig.h*
 ## 3.4 Creating Tasks
