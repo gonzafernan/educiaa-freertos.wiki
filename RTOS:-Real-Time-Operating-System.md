@@ -103,5 +103,5 @@ Como desarrollador entonces, al trabajar con RTOS la unidad de tiempo será el p
 - Máximo número de prioridades admitidas: *configMAX_PRIORITIES*
 - Método de selección de tarea de parte del scheduler: *configUSE_PORT_OPTIMISED_TASK_SELECTION*. En **0** si se desea el método genérico, y **1** si se desea el metodo optimizado por arquitectura.
 
-## Time Measurement and the Tick Interrupt
+## 3.6 Time Measurement and the Tick Interrupt
 - Interrupción por tick en Hz: configTICK_RATE_HZ
