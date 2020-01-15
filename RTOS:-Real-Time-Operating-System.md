@@ -87,6 +87,13 @@ Un número bajo de prioridad indica baja prioridad y viceversa. El rango de prio
 
 Lo más importante a tener en cuenta sobre las prioridades es que **el scheduler de freeRTOS siempre asegurará que la tarea con mayor prioridad que esta disponible para pasar a estado  *RUN* sea la seleccionada para pasar a ese estado**. *(Mejor explicación en el funcionamiento del squeduler)*
 
+## Medidas de tiempo e interrupción por *Tick*
+En los dos ejemplos anteriores puede observarse que ambas tareas tienen la misma prioridad y parecen ejecutarse al mismo tiempo, es decir, el scheduler pasa de una tarea a la otra muy rapidamente. Este mecanismo del scheduler para repartir el tiempo entre tareas con igual prioridad y las cuales estan disponibles para pasar al estado *Running*, se llama *time slice* (estos mecanismos se estudian más adelante). Esa interrupción periódica se denomina **interrupción por tick**, y esta dada por la frecuencia de tick en Hz, definida en *configTICK_RATE_HZ*.
+
+Como desarrollador entonces, al trabajar con RTOS la unidad de tiempo será el periodo de tick. Entonces, todos los intervalos de tiempo deben pasarse a ticks para que sean fijos y determinados. A la hora de programar es recomendable expresar los intervalos de tiempo en milisegundos, y pasarlos a ticks por medio de la función *pdMS_TO_TICKS()*, de esta forma puede cambiarse la frecuencia de ticks sin necesidad de cambiar el código.
+
+### Ejemplo 3
+
 # Archivo de configuración *FreeRTOSConfig.h*
 ## 3.4 Creating Tasks
 - Máximo longitud que puede tener el nombre (parámetro *pcName* en *xTaskCreate()*) de una tarea: *configMAX_TASK_NAME_LEN*
@@ -95,3 +102,6 @@ Lo más importante a tener en cuenta sobre las prioridades es que **el scheduler
 ## 3.5 Task Priorities
 - Máximo número de prioridades admitidas: *configMAX_PRIORITIES*
 - Método de selección de tarea de parte del scheduler: *configUSE_PORT_OPTIMISED_TASK_SELECTION*. En **0** si se desea el método genérico, y **1** si se desea el metodo optimizado por arquitectura.
+
+## Time Measurement and the Tick Interrupt
+- Interrupción por tick en Hz: configTICK_RATE_HZ
