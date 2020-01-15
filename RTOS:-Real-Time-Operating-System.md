@@ -79,3 +79,19 @@ En este ejemplo, ambas tareas se crean en la función *main*, pero no tiene porq
 
 ### Ejemplo 2
 En el [ejemplo 2 "Task Parameter"](https://github.com/FernandezGFG/CIAA-RTOS/tree/master/examples/task_management/02_task_parameter), se expone una forma de pasar parámetros a una tarea, simplificando el código del ejemplo 1.
+
+## Prioridad
+El parametro *uxPriority* en la función *xTaskCreate()* al crear una tarea, le asigna su prioridad. Esa prioridad puede cambiarse posteriormente aunque ya se haya iniciado el scheduler llamando a la función *vTaskPrioritySet()* (ver más información en el manual de usuario de freeRTOS).
+
+Un número bajo de prioridad indica baja prioridad y viceversa. El rango de prioridades va de 0 a *(configMAX_PRIORITIES - 1)*, y más de una tarea pueden tener la misma prioridad. Es recomendable tener el menor número de prioridades posible, ya que este número mientras mayor sea mayor será la RAM necesaria por el scheduler.
+
+Lo más importante a tener en cuenta sobre las prioridades es que **el scheduler de freeRTOS siempre asegurará que la tarea con mayor prioridad que esta disponible para pasar a estado  *RUN* sea la seleccionada para pasar a ese estado**. *(Mejor explicación en el funcionamiento del squeduler)*
+
+# Archivo de configuración *FreeRTOSConfig.h*
+## 3.4 Creating Tasks
+- Máximo longitud que puede tener el nombre (parámetro *pcName* en *xTaskCreate()*) de una tarea: *configMAX_TASK_NAME_LEN*
+- Tamaño del stack utilizado por la tarea Idle: *configMINIMAL_STACK_SIZE* (creo que se lo puede tomar como referencia a la hora de asignar el tamaño de stack a las tareas implementadas en la aplicación).
+
+## 3.5 Task Priorities
+- Máximo número de prioridades admitidas: *configMAX_PRIORITIES*
+- Método de selección de tarea de parte del scheduler: *configUSE_PORT_OPTIMISED_TASK_SELECTION*. En **0** si se desea el método genérico, y **1** si se desea el metodo optimizado por arquitectura.
