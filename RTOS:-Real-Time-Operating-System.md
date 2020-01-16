@@ -97,6 +97,23 @@ En el [ejemplo 3 "Task Priorities"](https://github.com/FernandezGFG/CIAA-RTOS/tr
 
 Como la tarea de mayor prioridad nunca pasa a un estado donde no este disponible para pasar a estado *Running*, la tarea de menor prioridad nunca se ejecuta.
 
+## Estados de una tarea
+### Estado Bloqueado o *Blocked*
+Una tarea se encuentra en estado bloqueado si se encuentra esperando un evento determinado. Es un subestado del estado *Not Running*.
+
+Las tareas pueden entrar en estado *Blocked* para esperar dos tipos de eventos diferentes:
+
+- Eventos temporales: Expiración de un delay o un tiempo absoluto.
+- Eventos de sincronización: Eventos desde otras tareas o interrupciones.
+
+### Estado Suspendido o *Suspended*
+Es un subestado del estado *Not Running*, y son aquellas tareas que no estan disponibles para el scheduler. 
+
+La única forma de que una tarea entre en este estado es a través de la función *vTaskSuspend()*, y la única forma de que salga es a través de las funciones *vTaskResume()* o *xTaskResumeFromISR()*.
+
+### Estado Listo o *Ready*
+También es un subestado del estado *Not Running*. Se encuentran en este estado las tareas que están en estado *Not Running* pero no bloqueadas ni suspendidas, es decir, aquellas que están disponibles para ser ejecutadas pero todavía no entran en estado *Running*.
+
 # Archivo de configuración *FreeRTOSConfig.h*
 ## 3.4 Creating Tasks
 - Máximo longitud que puede tener el nombre (parámetro *pcName* en *xTaskCreate()*) de una tarea: *configMAX_TASK_NAME_LEN*
