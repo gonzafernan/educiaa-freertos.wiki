@@ -121,6 +121,24 @@ También es un subestado del estado *Not Running*. Se encuentran en este estado 
 En la figura anterior puede observarse una máquina de estado correspondiente a una tarea, y los modos en que puede pasar de un estado a otro.
 
 ### Estado bloqueado para crear un delay
+Hasta el ejemplo 3, para crear un delay se utiliza un bucle vacío. Esto no solo implica el consumo de procesamiento sino que, como se observó en el ejemplo 3, las tareas de mayor prioridad al no entrar nunca en estado *Not Running* no perminen la ejecución de tareas de menor prioridad.
+
+Una de las formas de que una tarea ingrese en estado *Blocked* es a través de la API **vTaskDelay()**, disponible solo si en el archivo de configuración está en 1 la opción *INCLUDE_vTaskDelay*. Esta API lleva a la tarea a estado bloqueado durante un determinado número de interrupciones por tick.
+
+
+```c
+void xTaskCreate( TickType_t xTicksToDelay );
+```
+
+Donde el parámetro que recibe es el siguiente:
+
+
+| Parámetro        | Descripción                                                     |
+| ---------------- |:---------------------------------------------------------------:|
+| xTicksToDelay       | Número de interrupciones por tick que la tarea permanecerá en estado *Blocked* antes de pasar a estado *Ready*. Se puede utilizar el macro *pdMS_TO_TICKS()* ver sección [Medidas de tiempo e interrupción por *Tick*](https://github.com/FernandezGFG/CIAA-RTOS/wiki/RTOS:-Real-Time-Operating-System#medidas-de-tiempo-e-interrupci%C3%B3n-por-tick) |
+
+### Ejemplo 4
+En el [ejemplo 4 "Using the Blocked state to create a delay"](https://github.com/FernandezGFG/CIAA-RTOS/tree/master/examples/task_management/04_blocked_state), se soluciona el ejemplo 3, utilizando la API vTaskDelay() para llevar a las tareas a estado Blocked con lo que la tarea de mayor prioridad ya puede dar paso a la ejecución de la tarea de menor prioridad.
 
 # Archivo de configuración *FreeRTOSConfig.h*
 ## 3.4 Creating Tasks
