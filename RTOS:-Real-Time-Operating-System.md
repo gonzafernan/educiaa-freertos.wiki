@@ -120,6 +120,8 @@ También es un subestado del estado *Not Running*. Se encuentran en este estado 
 
 En la figura anterior puede observarse una máquina de estado correspondiente a una tarea, y los modos en que puede pasar de un estado a otro.
 
+### Estado bloqueado para crear un delay
+
 # Archivo de configuración *FreeRTOSConfig.h*
 ## 3.4 Creating Tasks
 - Máximo longitud que puede tener el nombre (parámetro *pcName* en *xTaskCreate()*) de una tarea: *configMAX_TASK_NAME_LEN*
