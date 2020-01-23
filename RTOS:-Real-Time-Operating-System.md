@@ -98,6 +98,8 @@ En el [ejemplo 3 "Task Priorities"](https://github.com/FernandezGFG/CIAA-RTOS/tr
 Como la tarea de mayor prioridad nunca pasa a un estado donde no este disponible para pasar a estado *Running*, la tarea de menor prioridad nunca se ejecuta.
 
 ## Estados de una tarea
+En general, una tarea puede estar en un estado **Running** (ejecutándose) o **Not Running** (sin ejecutarse). Dado que una tarea puede encontrarse en estado *Not Running* por diversos motivos, el estado puede dividirse en otros estados más específicos y descriptivos de la situación en que se encuentra dicha tarea.
+
 ### Estado Bloqueado o *Blocked*
 Una tarea se encuentra en estado bloqueado si se encuentra esperando un evento determinado. Es un subestado del estado *Not Running*.
 
@@ -113,6 +115,10 @@ La única forma de que una tarea entre en este estado es a través de la funció
 
 ### Estado Listo o *Ready*
 También es un subestado del estado *Not Running*. Se encuentran en este estado las tareas que están en estado *Not Running* pero no bloqueadas ni suspendidas, es decir, aquellas que están disponibles para ser ejecutadas pero todavía no entran en estado *Running*.
+
+![](https://github.com/FernandezGFG/CIAA-RTOS/blob/master/docs/task_states.png)
+
+En la figura anterior puede observarse una máquina de estado correspondiente a una tarea, y los modos en que puede pasar de un estado a otro.
 
 # Archivo de configuración *FreeRTOSConfig.h*
 ## 3.4 Creating Tasks
