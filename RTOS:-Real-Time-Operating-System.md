@@ -156,6 +156,10 @@ Donde los parámetros que recibe son los siguientes:
 | pxPreviousWakeTime      | El momento en el que la tarea dejó (por última vez) el estado *Blocked*. Se utiliza como referencia para calcular el próximo momento en el que se deberá dejar el estado *Blocked*.  |
 | xTimeIncrement      | La cantidad de interrupciones por ticks en que la tarea permanecerá en estado *Blocked* respecto a *pxPreviousWakeTime*.|
 
+Todas aquellas tareas que en ningún momento llaman una API que les haga entrar en estado *Blocked*, se denominan de **procesamiento continuo** o simplemente **continuas**. Ejemplos de tareas de este tipo son las tareas implementadas en los ejemplos 1, 2 y 3.
+
+**NOTA: Es importante tener en cuenta que las tareas continuas no deben tener alta prioridad, ya que no permitirían la ejecución de tareas de menor prioridad como se observó en el ejemplo 3.**
+
 # Archivo de configuración *FreeRTOSConfig.h*
 ## 3.4 Creating Tasks
 - Máximo longitud que puede tener el nombre (parámetro *pcName* en *xTaskCreate()*) de una tarea: *configMAX_TASK_NAME_LEN*
