@@ -168,6 +168,32 @@ En el [ejemplo 6 "Combining blocking and non-blocking tasks"]() del libro, se co
 
 En este caso, como se mencionó en la introducción, en el proyecto se posee una tarea de baja prioridad y también de naturaleza continua que es el display de información del estado del sistema. Por lo tanto, se aprovecha este ejemplo para implementar dicha tarea en conjunto con las mismas tareas de intermitencia de los LEDs con las que se viene trabajando.
 
+## La tarea Idle y el *Idle Task Hook*
+Al lanzar el scheduler (*vTaskStartScheduler()*) se crea automáticamente una tarea denominada **Idle**. Dicha tarea se ejecuta cuando todas las demás se encuentran en estado *Not Running* (es el caso del ejemplo 4). Esto es así porque siempre debe haber al menos una tarea en estado *Running*. 
+
+La tarea Idle es básicamente un bucle vacío y, por lo tanto, siempre esta disponible para ejecutarse. Tiene la menor prioridad posible, entonces nunca se impondrá sobre otra tarea.
+
+### Funciones de Idle Task Hook
+El Idle Hook se utiliza para agregar funcionalidades a la tarea Idle. Esto a través de una función idle hook que se ejecutará una vez por iteración en el bucle de la tarea Idle.
+
+Usos comunes del Idle Task Hook:
+
+- Ejecutar procesos continuos o de muy baja prioridad.
+- Medir la cantidad de capacidad de procesamiento disponible. La tarea Idle, al ejecutarse cuando ninguna otra tarea puede ejecutarse, implica que la cantidad de tiempo que está la tarea Idle en estado *Running* es una medida de cuánto tiempo de procesamiento está disponible.
+- Poner al procesador en un modo de baja o ahorro de energía (Hay otros métodos de realizar esto).
+
+Estas funciones serán de la forma:
+
+```c
+void vApplicationIdleHook( void );
+```
+
+### Limitaciones de la implementación de funciones Idle Task Hook
+Las funciones Idle Task Hook demen respetar las siguientes reglas:
+
+- Nunca intentar bloquear o suspender.
+- La tarea Idle responsable también de limpiar los recursos del kernel después de que una tarea es eliminada, por lo tanto si se utiliza en la aplicación la API *vTaskDelete()* hay que tener en cuenta que debe haber tiempo disponible para la ejecución de la tarea Idle, y que la tarea no puede quedarse permanente en las funciones Idle Task Hook.
+
 # Archivo de configuración *FreeRTOSConfig.h*
 ## 3.4 Creating Tasks
 - Máximo longitud que puede tener el nombre (parámetro *pcName* en *xTaskCreate()*) de una tarea: *configMAX_TASK_NAME_LEN*
@@ -179,3 +205,6 @@ En este caso, como se mencionó en la introducción, en el proyecto se posee una
 
 ## 3.6 Time Measurement and the Tick Interrupt
 - Interrupción por tick en Hz: configTICK_RATE_HZ
+
+## 3.8 The Idle Task and the Idle Task Hook
+- Prevenir que la tarea Idle consuma tiempo de procesamiento que podría estar alocada más productivamente en tareas de aplicación: *configIDLE_SHOULD_YIELD*
