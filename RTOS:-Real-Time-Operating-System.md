@@ -140,6 +140,22 @@ Donde el parámetro que recibe es el siguiente:
 ### Ejemplo 4
 En el [ejemplo 4 "Using the Blocked state to create a delay"](https://github.com/FernandezGFG/CIAA-RTOS/tree/master/examples/task_management/04_blocked_state), se soluciona el ejemplo 3, utilizando la API vTaskDelay() para llevar a las tareas a estado Blocked con lo que la tarea de mayor prioridad ya puede dar paso a la ejecución de la tarea de menor prioridad.
 
+### La función API *vTaskDelayUntil()*
+La cantidad de tiempo que la tarea permanece en estado bloqueado al utilizar la API *vTaskDelay()* es relativa al momento en que es llamó a *vTaskDelay()*. El problema de ésto es que, como desarrollador, uno no tiene conocimiento del momento exacto en que se llama a la función.
+
+En cambio, la API **vTaskDelayUntil()** tiene como parámetro el momento exacto, como conteo de ticks absoluto en la aplicación, en el cuál la tarea debe moverse de estado *Blocked* a estado *Ready*. Se debe utilizar esta API cuando se requiere que la ejecución de la tarea sea periódica con una frecuencia fija.
+
+```c
+void vTaskDelayUntil( TickType_t *pxPreviousWakeTime, TickType_t xTimeIncrement );
+```
+
+Donde los parámetros que recibe son los siguientes:
+
+| Parámetro        | Descripción                                                     |
+| ---------------- |:---------------------------------------------------------------:|
+| pxPreviousWakeTime      | El momento en el que la tarea dejó (por última vez) el estado *Blocked*. Se utiliza como referencia para calcular el próximo momento en el que se deberá dejar el estado *Blocked*.  |
+| xTimeIncrement      | La cantidad de interrupciones por ticks en que la tarea permanecerá en estado *Blocked* respecto a *pxPreviousWakeTime*.|
+
 # Archivo de configuración *FreeRTOSConfig.h*
 ## 3.4 Creating Tasks
 - Máximo longitud que puede tener el nombre (parámetro *pcName* en *xTaskCreate()*) de una tarea: *configMAX_TASK_NAME_LEN*
