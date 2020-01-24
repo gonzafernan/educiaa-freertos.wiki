@@ -196,6 +196,52 @@ Las funciones Idle Task Hook demen respetar las siguientes reglas:
 - Nunca intentar bloquear o suspender.
 - La tarea Idle responsable también de limpiar los recursos del kernel después de que una tarea es eliminada, por lo tanto si se utiliza en la aplicación la API *vTaskDelete()* hay que tener en cuenta que debe haber tiempo disponible para la ejecución de la tarea Idle, y que la tarea no puede quedarse permanente en las funciones Idle Task Hook.
 
+## Cambiar prioridad de una tarea
+La función API *vTaskPrioritySet()* permite cambiar la prioridad de cualquier tarea una vez que se haya lanzado el scheduler. Solo se encuentra disponible si en el archivo de configuración *INCLUDE_vTaskPrioritySet* se encuentra en 1.
+
+La API se utiliza de la siguiente manera:
+
+```c
+void vTaskPrioritySet( TaskHandle_t pxTask, UBaseType_t uxNewPriority );
+```
+Donde los parámetros que recibe son los siguientes:
+
+| Parámetro        | Descripción                                                     |
+| ---------------- |:---------------------------------------------------------------:|
+| pxTask      | El handle de la tarea cuya prioridad se desea cambiar. Si se pasa NULL se cambia la prioridad de la tarea desde donde se llama la función. |
+| uxNewPriority     | La prioridad a la que se desea cambiar. |
+
+Por el otro lado, la función API *uxTaskPriorityGet()* puede utilizarse para obtener la prioridad de una tarea. Solo se encuentra disponible si en el archivo de configuración *INCLUDE_uxTaskPriorityGet* se encuentra en 1.
+
+La API se utiliza de la siguiente manera:
+
+```c
+UBaseType_t uxTaskPriorityGet( TaskHandle_t pxTask );
+```
+Donde los parámetros que recibe son los siguientes:
+
+| Parámetro        | Descripción                                                     |
+| ---------------- |:---------------------------------------------------------------:|
+| pxTask      | El handle de la tarea cuya prioridad se desea cambiar. Si se pasa NULL se cambia la prioridad de la tarea desde donde se llama la función. |
+| Valor devuelto    | La prioridad a la tarea solicitada. |
+
+## Eliminar una tarea
+La función API *vTaskDelete()* permite eliminar una tarea, ya sea la tarea desde donde se llama la API o cualquier otra a través de su handle. La API solo está disponible si en el archivo de configuración *INCLUDE_vTaskDelete* esta seteado a 1.
+
+La API se utiliza de la siguiente manera:
+
+```c
+void vTaskDelete( TaskHandle_t pxTaskToDelete );
+```
+Donde el parámetro que recibe es el siguiente:
+
+| Parámetro        | Descripción                                                     |
+| ---------------- |:---------------------------------------------------------------:|
+| pxTaskToDelete      | El handle de la tarea a eliminar. NULL para eliminar la tarea desde donde se llama la API. |
+
+## Algoritmos de Scheduling
+El algoritmo de scheduling es la rutina de software que decide cuál tarea en estado *Ready* pasará a estado *Running*.
+
 # Archivo de configuración *FreeRTOSConfig.h*
 ## 3.4 Creating Tasks
 - Máximo longitud que puede tener el nombre (parámetro *pcName* en *xTaskCreate()*) de una tarea: *configMAX_TASK_NAME_LEN*
@@ -210,4 +256,13 @@ Las funciones Idle Task Hook demen respetar las siguientes reglas:
 
 ## 3.8 The Idle Task and the Idle Task Hook
 - Prevenir que la tarea Idle consuma tiempo de procesamiento que podría estar alocada más productivamente en tareas de aplicación: *configIDLE_SHOULD_YIELD*
-- Utilización de función Idle Hook: *configUSE_IDLE_HOOK* en 1
+- Utilización de función Idle Hook: *configUSE_IDLE_HOOK* en **1**
+
+## 3.9 Changing the Priority of a Task
+- Permitir el cambio de prioridad de una tarea: *INCLUDE_vTaskPrioritySet* en **1**
+- Permitir la obtención de prioridad de una tarea: *INCLUDE_uxTaskPriorityGet* en **1**
+
+## 3.10 Deleting a Task
+- Permitir la eliminación de tareas: *INCLUDE_vTaskDelete* en **1**
+
+## 3.12 Scheduling Algorithms
