@@ -160,6 +160,14 @@ Todas aquellas tareas que en ningún momento llaman una API que les haga entrar 
 
 **NOTA: Es importante tener en cuenta que las tareas continuas no deben tener alta prioridad, ya que no permitirían la ejecución de tareas de menor prioridad como se observó en el ejemplo 3.**
 
+### Ejemplo 5
+En el [ejemplo 5 "Converting the example tasks to use vTaskDelayUntil()"](), se modifica el ejemplo 4 para utilizar la API * vTaskDelayUntil()*. De esta forma, ahora se asegura que el intermitente de los LED sea periódico de frecuencia fija.
+
+### Ejemplo 6
+En el [ejemplo 6 "Combining blocking and non-blocking tasks"]() del libro, se combinan tareas de naturaleza continuas con tareas periódicas que entran en estado *Blocked*.
+
+En este caso, como se mencionó en la introducción, en el proyecto se posee una tarea de baja prioridad y también de naturaleza continua que es el display de información del estado del sistema. Por lo tanto, se aprovecha este ejemplo para implementar dicha tarea en conjunto con las mismas tareas de intermitencia de los LEDs con las que se viene trabajando.
+
 # Archivo de configuración *FreeRTOSConfig.h*
 ## 3.4 Creating Tasks
 - Máximo longitud que puede tener el nombre (parámetro *pcName* en *xTaskCreate()*) de una tarea: *configMAX_TASK_NAME_LEN*
