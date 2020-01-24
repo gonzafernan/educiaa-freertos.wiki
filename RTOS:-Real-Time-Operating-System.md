@@ -188,6 +188,8 @@ Estas funciones serán de la forma:
 void vApplicationIdleHook( void );
 ```
 
+Para utilizar estas funciones e necesario *configUSE_IDLE_HOOK* en 1.
+
 ### Limitaciones de la implementación de funciones Idle Task Hook
 Las funciones Idle Task Hook demen respetar las siguientes reglas:
 
@@ -208,3 +210,4 @@ Las funciones Idle Task Hook demen respetar las siguientes reglas:
 
 ## 3.8 The Idle Task and the Idle Task Hook
 - Prevenir que la tarea Idle consuma tiempo de procesamiento que podría estar alocada más productivamente en tareas de aplicación: *configIDLE_SHOULD_YIELD*
+- Utilización de función Idle Hook: *configUSE_IDLE_HOOK* en 1
