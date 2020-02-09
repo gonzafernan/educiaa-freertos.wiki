@@ -23,7 +23,7 @@ Chip_SCTPWM_Init( SCT_PWM );
 Chip_SCTPWM_SetRate( SCT_PWM, SCT_PWM_RATE );
 ```
 
-3) Configurar *PinMUX* para el pin *SCT_OUTx*, donde x es el número *SCT_OUT* del pin (ver capítulo 16 del Chip User Manual "LPC43xx/LPC43Sxx Pin configuration", y la [descripción del pin utilizado]()):
+3) Configurar *PinMUX* para el pin *SCT_OUTx*, donde x es el número *SCT_OUT* del pin (ver capítulo 16 del Chip User Manual "LPC43xx/LPC43Sxx Pin configuration", y la [descripción del pin utilizado](https://github.com/FernandezGFG/CIAA-RTOS/wiki/PWM-con-*State-Configurable-Timer*-(SCT)#descripci%C3%B3n-del-pin-utilizado)):
 
 ```c
 // inc/servo.h
@@ -76,6 +76,23 @@ Chip_SCTPWM_SetDutyCycle( SCT_PWM, SCT_PWM_SERVO,
 Chip_SCTPWM_Stop( SCT_PWM );
 ```
 
+En la siguiente figura se puede observar el funcionamiento del SCT. También se puede observar porqué se elige el index 2 en el paso 4.
+
+![](https://github.com/FernandezGFG/CIAA-RTOS/blob/master/docs/sct_pwm_output.png)
+
 Además del capítulo 30 del Chip User Manual "LPC43xx/LPC43Sxx State Configurable Timer (SCT)", ver la [siguiente publicación *How to use SCT as a standard PWM using LPCOpen*](https://community.nxp.com/thread/388765) en NXP Community, por LPCware Support.
 
 ## Descripción del pin utilizado
+El pin utilizado como salida PWM para el control del servo motor es el siguiente:
+
+| EDU-CIAA-NXP  | SCU  | GPIO     | SCT     |
+| ------------- |:----:| :-------:|:-------:|
+| T_FIL1        | P4_1 | GPIO2[1] | CTOUT_1 |
+
+## Salida observada
+Mediante el analizador lógico Saleae de 8 canales y 24 MHz, se pudo observar la salida PWM ya configurada, con un duty-cycle de 30% en el canal 1.
+
+![](https://github.com/FernandezGFG/CIAA-RTOS/blob/master/docs/sct_pwm_example.png)
+
+# Multi Channel
+Utilizar SCT permite la generación de diferentes señales **con la misma frecuencia** pero **duty-cycle** independientes. Cada salidad se denomina canal PWM.
