@@ -1,6 +1,16 @@
+# Funcionamiento del SCT para generar salida PWM
+En la siguiente figura se puede observar el funcionamiento del SCT para la generación de una salida PWM:
+
+![](https://github.com/FernandezGFG/CIAA-RTOS/blob/master/docs/sct_pwm_output.png)
+
+Sin entrar en detalles de la implementación en hardware del SCT, consiste en un contador que se incrementa y desborda al llegar al máximo, generando una señal diente de cierra como el de la figura. Se puede obtener, entonces, una onda modulada si la salida se setea en alto cuando dicho contador se resetea a cero; y si la salida se setean en bajo cuando el contador alcanza un valor específico menor al máximo del contador (registro MATCH). Variando el valor en MATCH se puede variar el duty-cycle de 0 a 100%.
+
+## Multi Channel
+Utilizar SCT permite la generación de diferentes señales **con la misma frecuencia** pero **duty-cycle** independientes. Cada salidad se denomina canal PWM.
+
 Para más información soble el SCT, ver capítulo 30 del Chip User Manual "LPC43xx/LPC43Sxx State Configurable Timer (SCT)".
 
-# Configuración del SCT para salida PWMcon librería LPCOpen
+# Configuración del SCT para salida PWM con librería LPCOpen
 A continuación se describen los pasos básicos para configurar una salida PWM en un determinado pin, haciendo uso del SCT, con el driver SCTPWM que provee la librería LPCOpen. A su vez se aplican los diferentes pasos a la aplicación concreta en un pin que se utilizará para el control del servo motor *Tower Pro SG90*.
 
 1) Inicializar SCT con API *Chip_SCTPWM_Init*:
@@ -35,7 +45,7 @@ Chip_SCTPWM_SetRate( SCT_PWM, SCT_PWM_RATE );
 Chip_SCU_PinMuxSet( SCU_PORT_SERVO, SCU_PIN_SERVO, ( SCU_MODE_INACT | SCU_MODE_FUNC1 ) );
 ```
 
-4) Asignar un pin de salida PWM a un canal del SCT con API *Chip_SCTPWM_SetOutPin*:
+4) Asignar un pin de salida PWM a un canal del SCT con API *Chip_SCTPWM_SetOutPin* (en la figura al inicio de la sección puede observarse el motivo por el que se selecciona *index 2*):
 
 ```c
 // inc/servo.h
@@ -76,10 +86,6 @@ Chip_SCTPWM_SetDutyCycle( SCT_PWM, SCT_PWM_SERVO,
 Chip_SCTPWM_Stop( SCT_PWM );
 ```
 
-En la siguiente figura se puede observar el funcionamiento del SCT. También se puede observar porqué se elige el index 2 en el paso 4.
-
-![](https://github.com/FernandezGFG/CIAA-RTOS/blob/master/docs/sct_pwm_output.png)
-
 Además del capítulo 30 del Chip User Manual "LPC43xx/LPC43Sxx State Configurable Timer (SCT)", ver la [siguiente publicación *How to use SCT as a standard PWM using LPCOpen*](https://community.nxp.com/thread/388765) en NXP Community, por LPCware Support.
 
 ## Descripción del pin utilizado
@@ -93,6 +99,3 @@ El pin utilizado como salida PWM para el control del servo motor es el siguiente
 Mediante el analizador lógico Saleae de 8 canales y 24 MHz, se pudo observar la salida PWM ya configurada, con un duty-cycle de 30% en el canal 1.
 
 ![](https://github.com/FernandezGFG/CIAA-RTOS/blob/master/docs/sct_pwm_example.png)
-
-# Multi Channel
-Utilizar SCT permite la generación de diferentes señales **con la misma frecuencia** pero **duty-cycle** independientes. Cada salidad se denomina canal PWM.
