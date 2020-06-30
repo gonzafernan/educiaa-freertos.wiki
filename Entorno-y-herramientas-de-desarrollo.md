@@ -36,7 +36,13 @@ Por ejemplo, (puede ser necesario permisos de administrador para establecer la c
 $ picocom -b 115200 /dev/ttyUSB0
 ```
 
-Donde seguido de *-b*, se coloca el **baudrate** (en este caso 115200), y luego la dirección del archivo asociada al dispositivo (en este caso */dev/ttyUSB0*).
+Donde seguido de *-b*, se coloca el **baudrate** (en este caso 115200), y luego la dirección del archivo asociada al dispositivo (en este caso */dev/ttyUSB0*). Para poder interactuar mediante UART, se utiliza la siguiente configuración:
+
+```sh
+picocom -c --omap crlf -b 115200 /dev/ttyUSB1
+```
+
+Donde la opción **-c** permite el echo local de los caracteres ingresados, y **--omap crlf** mapea los caracteres especiales retorno de carro por nueva línea previo a enviarlos por puerto serial.
 
 Para obtener otras opciones para su uso, ejecutar en terminal `man picocom`.
 
